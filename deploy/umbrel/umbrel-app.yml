@@ -21,10 +21,10 @@ description: >-
 icon: https://raw.githubusercontent.com/b1tc01n21/tara/main/deploy/umbrel/icon.png
 developer: b1tc01n21
 submitter: b1tc01n21
-submission: https://github.com/b1tc01n21/tara
+submission: https://github.com/getumbrel/umbrel-apps/issues/6537
 website: http://gxlnrd3syk7b6pohku6zvq4ipsr44law2xgjqn6cxcou5movtom52bid.onion/en/tara/
 repo: https://github.com/b1tc01n21/tara
-support: https://github.com/b1tc01n21/tara/issues
+support: https://primal.net/p/npub1zv4nrgvha2cycmtrw4kavs3adu8lkjtuc8qy5hcjugj503ec6qfsylxjx3
 port: 18443
 dependencies: []
 environment:
@@ -45,9 +45,10 @@ environment:
     services: [web]
     note: "For custom, enter the base URL of a mempool-compatible price API, such as https://prices.example/api. It supplies both current and historical prices."
 gallery:
-  - https://raw.githubusercontent.com/b1tc01n21/tara/main/deploy/umbrel/gallery/overview.png
-  - https://raw.githubusercontent.com/b1tc01n21/tara/main/deploy/umbrel/gallery/history.png
-  - https://raw.githubusercontent.com/b1tc01n21/tara/main/deploy/umbrel/gallery/settings.png
+  - https://raw.githubusercontent.com/b1tc01n21/tara/c514ed3b806626a9e4d1066b00726581e1e3fd25/deploy/umbrel/gallery/overview.png
+  - https://raw.githubusercontent.com/b1tc01n21/tara/c514ed3b806626a9e4d1066b00726581e1e3fd25/deploy/umbrel/gallery/history.png
+  - https://raw.githubusercontent.com/b1tc01n21/tara/c514ed3b806626a9e4d1066b00726581e1e3fd25/deploy/umbrel/gallery/sources.png
+  - https://raw.githubusercontent.com/b1tc01n21/tara/c514ed3b806626a9e4d1066b00726581e1e3fd25/deploy/umbrel/gallery/settings.png
 path: ""
 
 widgets:

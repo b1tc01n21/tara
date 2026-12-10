@@ -54,7 +54,7 @@ Set an app password, choose which wallets contribute to the total by unlocking t
 
 ## Website and support
 
-Open the official website in Tor Browser. To report a problem, open a GitHub issue and use sample data in public screenshots. [TARA website in English](http://gxlnrd3syk7b6pohku6zvq4ipsr44law2xgjqn6cxcou5movtom52bid.onion/en/tara/) · [GitHub issues](https://github.com/b1tc01n21/tara/issues)
+Open the official TARA website in Tor Browser. Contact b1tc01n21 on Nostr for support, or report a reproducible problem on GitHub. Use sample data in public screenshots. [TARA website in English](http://gxlnrd3syk7b6pohku6zvq4ipsr44law2xgjqn6cxcou5movtom52bid.onion/en/tara/) · [Nostr profile](https://primal.net/p/npub1zv4nrgvha2cycmtrw4kavs3adu8lkjtuc8qy5hcjugj503ec6qfsylxjx3) · [GitHub issues](https://github.com/b1tc01n21/tara/issues)
 
 ## Build
 
