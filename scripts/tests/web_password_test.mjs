@@ -53,3 +53,34 @@ test('native web decryption authenticates the wallet context and ciphertext', as
   sealed[0] ^= 1;
   await assert.rejects(vault.decryptEnvelope(bytes, iv, additionalData, sealed));
 });
+
+test('the native file picker stays mounted through selection and is released on cancel or retry', async () => {
+  const inputs = new Set();
+  let active;
+  const document = {
+    addEventListener() {},
+    body: {append: input => inputs.add(input)},
+    createElement(tag) {
+      assert.equal(tag, 'input');
+      return {
+        click() { assert.ok(inputs.has(this)); active = this; },
+        remove() { inputs.delete(this); }
+      };
+    }
+  };
+  const page = createContext({window: {}, navigator: {}, document});
+  runInContext(script('vault.js'), page);
+  const pick = page.window.taraVault.pickBackupFile;
+  const abandoned = pick();
+  const next = pick();
+  assert.equal(await abandoned, null);
+  const fixture = {name: 'fixture.tara'};
+  active.files = [fixture];
+  active.onchange();
+  assert.equal(await next, fixture);
+  assert.equal(inputs.size, 0);
+  const cancelled = pick();
+  active.oncancel();
+  assert.equal(await cancelled, null);
+  assert.equal(inputs.size, 0);
+});

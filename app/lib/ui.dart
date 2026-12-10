@@ -1521,6 +1521,7 @@ Future<bool> passwordAction(
   bool appAutofill = false,
   Future<void> Function(String, String)? changePassword,
   String? explanation,
+  String? submitLabel,
   DateTime? Function()? lockedUntil,
 }) async =>
     await showDialog<bool>(
@@ -1533,6 +1534,7 @@ Future<bool> passwordAction(
         appAutofill: appAutofill,
         changePassword: changePassword,
         explanation: explanation,
+        submitLabel: submitLabel,
         lockedUntil: lockedUntil,
       ),
     ) ??
@@ -1546,6 +1548,7 @@ class _PasswordDialog extends StatefulWidget {
     required this.appAutofill,
     this.changePassword,
     this.explanation,
+    this.submitLabel,
     this.lockedUntil,
   });
   final String title;
@@ -1554,6 +1557,7 @@ class _PasswordDialog extends StatefulWidget {
   final bool appAutofill;
   final Future<void> Function(String, String)? changePassword;
   final String? explanation;
+  final String? submitLabel;
   final DateTime? Function()? lockedUntil;
   @override
   State<_PasswordDialog> createState() => _PasswordDialogState();
@@ -1734,7 +1738,7 @@ class _PasswordDialogState extends State<_PasswordDialog> {
                   height: 18,
                   child: TaraActivity(size: 16),
                 )
-              : Text(tr(c, 'Weiter', 'Continue')),
+              : Text(widget.submitLabel ?? tr(c, 'Weiter', 'Continue')),
         ),
       ],
     ),

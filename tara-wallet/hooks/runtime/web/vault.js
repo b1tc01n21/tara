@@ -196,14 +196,33 @@
     });
   }
 
+  let dismissFilePicker;
   function pickBackupFile() {
-    return new Promise(resolve => {
+    dismissFilePicker?.();
+    return new Promise((resolve, reject) => {
       const input = document.createElement('input');
       input.type = 'file';
       input.accept = '.tara,application/octet-stream';
-      input.oncancel = () => resolve(null);
-      input.onchange = () => resolve(input.files?.[0] ?? null);
-      input.click();
+      input.hidden = true;
+      function cleanup() {
+        input.oncancel = input.onchange = null;
+        input.remove();
+        dismissFilePicker = undefined;
+      }
+      function finish(file) {
+        cleanup();
+        resolve(file);
+      }
+      dismissFilePicker = input.oncancel = () => finish(null);
+      input.onchange = () => finish(input.files?.[0] ?? null);
+      // Keep the picker in the document until the native dialog returns.
+      try {
+        document.body.append(input);
+        input.click();
+      } catch (error) {
+        cleanup();
+        reject(error);
+      }
     });
   }
 

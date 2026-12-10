@@ -2,11 +2,11 @@ manifestVersion: 1
 id: tara-wallet
 name: TARA
 category: bitcoin
-version: "1.0.0"
+version: "1.0.1"
 releaseNotes: >-
-  First public release of TARA for Umbrel. Track balances, transactions and
-  performance across multiple Bitcoin wallets, choose your data sources, and
-  back up wallets and settings in an encrypted file.
+  Backup restore now shows when a file is being read, prompts for its password
+  after selection, and confirms a successful restore. Available during setup,
+  from an empty wallet list, and in Settings.
 tagline: Track Bitcoin wallets on your Umbrel
 description: >-
   Track multiple Bitcoin wallets on your own Umbrel. See their balances, transactions

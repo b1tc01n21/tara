@@ -1,6 +1,8 @@
 // Bundled offline translations. No translation service is contacted.
 const translations = <String, Map<String, String>>{
   "es": {
+    "Reading backup…": "Leyendo la copia de seguridad…",
+    "Backup restored.": "Copia de seguridad restaurada.",
     "The total balance adds up the balances of all unlocked wallets. It appears in a light card at the top of the TARA home screen.": "El saldo total suma los saldos de todas las carteras desbloqueadas. Aparece en una tarjeta clara en la parte superior de la pantalla de inicio de TARA.",
     "When TARA opens, all unlocked wallets refresh automatically. Locked wallets with background sync set up refresh afterwards.": "Al abrir TARA se actualizan automáticamente todas las carteras desbloqueadas. Después se actualizan las bloqueadas que tengan configurada la sincronización en segundo plano.",
     "The blockchain source provides incoming and outgoing transactions for a wallet’s addresses. TARA uses these to calculate the balance in bitcoin or sats.": "La fuente de datos de la cadena proporciona las transacciones entrantes y salientes de las direcciones de cada cartera. Con ellas TARA calcula el saldo en bitcoin o sats.",
@@ -447,6 +449,8 @@ const translations = <String, Map<String, String>>{
         "Biometría no disponible. Usa la contraseña.",
   },
   "fr": {
+    "Reading backup…": "Lecture de la sauvegarde…",
+    "Backup restored.": "Sauvegarde restaurée.",
     "The total balance adds up the balances of all unlocked wallets. It appears in a light card at the top of the TARA home screen.": "Le solde total additionne les soldes de tous les portefeuilles déverrouillés. Il apparaît dans un encadré clair en haut de l’accueil de TARA.",
     "When TARA opens, all unlocked wallets refresh automatically. Locked wallets with background sync set up refresh afterwards.": "À l’ouverture de TARA, tous les portefeuilles déverrouillés sont actualisés automatiquement. Les portefeuilles verrouillés pour lesquels la synchronisation en arrière-plan est configurée sont actualisés ensuite.",
     "The blockchain source provides incoming and outgoing transactions for a wallet’s addresses. TARA uses these to calculate the balance in bitcoin or sats.": "La source de données de la blockchain fournit les transactions entrantes et sortantes des adresses d’un portefeuille. TARA en déduit le solde en bitcoin ou en sats.",
@@ -895,6 +899,8 @@ const translations = <String, Map<String, String>>{
         "Biométrie indisponible. Utilisez le mot de passe.",
   },
   "pt": {
+    "Reading backup…": "Lendo o backup…",
+    "Backup restored.": "Backup restaurado.",
     "The total balance adds up the balances of all unlocked wallets. It appears in a light card at the top of the TARA home screen.": "O saldo total soma os saldos de todas as carteiras desbloqueadas. Aparece num cartão claro no topo da tela inicial do TARA.",
     "When TARA opens, all unlocked wallets refresh automatically. Locked wallets with background sync set up refresh afterwards.": "Ao abrir o TARA, todas as carteiras desbloqueadas são atualizadas automaticamente. Depois são atualizadas as carteiras bloqueadas com sincronização em segundo plano configurada.",
     "The blockchain source provides incoming and outgoing transactions for a wallet’s addresses. TARA uses these to calculate the balance in bitcoin or sats.": "A fonte de dados da blockchain fornece as transações recebidas e enviadas pelos endereços de uma carteira. O TARA usa esses dados para calcular o saldo em bitcoin ou sats.",
@@ -1347,6 +1353,8 @@ const translations = <String, Map<String, String>>{
         "Biometria indisponível. Use a senha.",
   },
   "zh": {
+    "Reading backup…": "正在读取备份…",
+    "Backup restored.": "备份已恢复。",
     "The total balance adds up the balances of all unlocked wallets. It appears in a light card at the top of the TARA home screen.": "总余额为所有已解锁钱包的余额之和。它显示在 TARA 首页顶部的浅色卡片中。",
     "When TARA opens, all unlocked wallets refresh automatically. Locked wallets with background sync set up refresh afterwards.": "打开 TARA 时，所有已解锁的钱包会自动刷新。已设置后台同步的锁定钱包随后刷新。",
     "The blockchain source provides incoming and outgoing transactions for a wallet’s addresses. TARA uses these to calculate the balance in bitcoin or sats.": "区块链数据源提供钱包地址的转入和转出交易。TARA 据此计算以比特币或聪表示的余额。",
@@ -1822,6 +1830,8 @@ const translations = <String, Map<String, String>>{
     "Biometric unlock unavailable. Use your password.": "生物识别不可用，请使用密码。",
   },
   "ja": {
+    "Reading backup…": "バックアップを読み込み中…",
+    "Backup restored.": "バックアップを復元しました。",
     "The total balance adds up the balances of all unlocked wallets. It appears in a light card at the top of the TARA home screen.": "合計残高は、ロック解除済みのすべてのウォレットの残高を合算したものです。TARA のホーム画面上部に明るい色のカードで表示されます。",
     "When TARA opens, all unlocked wallets refresh automatically. Locked wallets with background sync set up refresh afterwards.": "TARA を開くと、ロック解除済みのウォレットがすべて自動で更新されます。その後、バックグラウンド同期を設定したロック中のウォレットが更新されます。",
     "The blockchain source provides incoming and outgoing transactions for a wallet’s addresses. TARA uses these to calculate the balance in bitcoin or sats.": "ブロックチェーンのデータ提供元は、ウォレットのアドレスへの入金とアドレスからの出金の履歴を返します。TARA はこの履歴からビットコインまたは sats 単位の残高を計算します。",
@@ -2297,6 +2307,8 @@ const translations = <String, Map<String, String>>{
         "生体認証を利用できません。パスワードを使ってください。",
   },
   "ru": {
+    "Reading backup…": "Чтение резервной копии…",
+    "Backup restored.": "Резервная копия восстановлена.",
     "The total balance adds up the balances of all unlocked wallets. It appears in a light card at the top of the TARA home screen.": "Общий баланс складывается из остатков всех разблокированных кошельков. Он отображается на светлой карточке вверху главного экрана TARA.",
     "When TARA opens, all unlocked wallets refresh automatically. Locked wallets with background sync set up refresh afterwards.": "При открытии TARA автоматически обновляются все разблокированные кошельки. Затем обновляются заблокированные кошельки, для которых настроена фоновая синхронизация.",
     "The blockchain source provides incoming and outgoing transactions for a wallet’s addresses. TARA uses these to calculate the balance in bitcoin or sats.": "Источник данных блокчейна предоставляет входящие и исходящие транзакции по адресам кошелька. По ним TARA рассчитывает баланс в биткоинах или сатоши.",
@@ -2748,6 +2760,8 @@ const translations = <String, Map<String, String>>{
         "Биометрия недоступна. Используйте пароль.",
   },
   "id": {
+    "Reading backup…": "Membaca cadangan…",
+    "Backup restored.": "Cadangan berhasil dipulihkan.",
     "The total balance adds up the balances of all unlocked wallets. It appears in a light card at the top of the TARA home screen.": "Saldo total menjumlahkan saldo semua dompet yang terbuka. Jumlah ini tampil pada kartu berwarna terang di bagian atas beranda TARA.",
     "When TARA opens, all unlocked wallets refresh automatically. Locked wallets with background sync set up refresh afterwards.": "Saat TARA dibuka, semua dompet yang terbuka diperbarui secara otomatis. Setelah itu, dompet terkunci yang sudah disiapkan untuk sinkronisasi latar belakang ikut diperbarui.",
     "The blockchain source provides incoming and outgoing transactions for a wallet’s addresses. TARA uses these to calculate the balance in bitcoin or sats.": "Sumber data blockchain menyediakan transaksi masuk dan keluar untuk alamat dompet. TARA menggunakannya untuk menghitung saldo dalam bitcoin atau satoshi.",
@@ -3200,6 +3214,8 @@ const translations = <String, Map<String, String>>{
         "Biometrik tidak tersedia. Gunakan kata sandi.",
   },
   "tr": {
+    "Reading backup…": "Yedek okunuyor…",
+    "Backup restored.": "Yedek geri yüklendi.",
     "The total balance adds up the balances of all unlocked wallets. It appears in a light card at the top of the TARA home screen.": "Toplam bakiye, kilidi açık tüm cüzdanların bakiyelerinin toplamıdır. TARA ana ekranının en üstünde açık renkli bir kartta gösterilir.",
     "When TARA opens, all unlocked wallets refresh automatically. Locked wallets with background sync set up refresh afterwards.": "TARA açıldığında kilidi açık tüm cüzdanlar otomatik olarak güncellenir. Ardından arka planda eşitleme ayarlanmış kilitli cüzdanlar güncellenir.",
     "The blockchain source provides incoming and outgoing transactions for a wallet’s addresses. TARA uses these to calculate the balance in bitcoin or sats.": "Blokzincir veri kaynağı, cüzdan adreslerine gelen ve bu adreslerden giden işlemleri sağlar. TARA bu işlemlerden bakiyeyi bitcoin veya satoshi cinsinden hesaplar.",
@@ -3656,6 +3672,8 @@ const translations = <String, Map<String, String>>{
         "Biyometri kullanılamıyor. Parolanızı kullanın.",
   },
   "ar": {
+    "Reading backup…": "جارٍ قراءة النسخة الاحتياطية…",
+    "Backup restored.": "تمت استعادة النسخة الاحتياطية.",
     "The total balance adds up the balances of all unlocked wallets. It appears in a light card at the top of the TARA home screen.": "الرصيد الإجمالي هو مجموع أرصدة جميع المحافظ المفتوحة. يظهر في بطاقة فاتحة اللون أعلى شاشة TARA الرئيسية.",
     "When TARA opens, all unlocked wallets refresh automatically. Locked wallets with background sync set up refresh afterwards.": "عند فتح TARA، تُحدَّث جميع المحافظ المفتوحة تلقائيًا. ثم تُحدَّث المحافظ المقفلة التي أُعدّت لها المزامنة في الخلفية.",
     "The blockchain source provides incoming and outgoing transactions for a wallet’s addresses. TARA uses these to calculate the balance in bitcoin or sats.": "يوفّر مصدر بيانات سلسلة الكتل المعاملات الواردة إلى عناوين المحفظة والصادرة منها. وتستخدمها TARA لحساب الرصيد بالبيتكوين أو الساتوشي.",
@@ -4112,6 +4130,8 @@ const translations = <String, Map<String, String>>{
         "البصمة غير متاحة. استخدم كلمة المرور.",
   },
   "ur": {
+    "Reading backup…": "بیک اپ پڑھا جا رہا ہے…",
+    "Backup restored.": "بیک اپ بحال ہو گیا۔",
     "The total balance adds up the balances of all unlocked wallets. It appears in a light card at the top of the TARA home screen.": "کل بیلنس تمام غیر مقفل والٹس کے بیلنس کا مجموعہ ہے۔ یہ TARA کی ہوم اسکرین کے اوپر ہلکے رنگ کے کارڈ میں دکھائی دیتا ہے۔",
     "When TARA opens, all unlocked wallets refresh automatically. Locked wallets with background sync set up refresh afterwards.": "TARA کھلتے ہی تمام غیر مقفل والٹس خود بخود اپ ڈیٹ ہوتے ہیں۔ اس کے بعد وہ مقفل والٹس اپ ڈیٹ ہوتے ہیں جن کے لیے پس منظر میں ہم آہنگی ترتیب دی گئی ہو۔",
     "The blockchain source provides incoming and outgoing transactions for a wallet’s addresses. TARA uses these to calculate the balance in bitcoin or sats.": "بلاک چین کا ماخذ والٹ کے پتوں پر آنے اور وہاں سے جانے والے لین دین کی معلومات دیتا ہے۔ ان سے TARA بٹ کوائن یا سیٹس میں بیلنس نکالتا ہے۔",
@@ -4568,6 +4588,8 @@ const translations = <String, Map<String, String>>{
         "بائیومیٹرک دستیاب نہیں۔ پاس ورڈ استعمال کریں۔",
   },
   "hi": {
+    "Reading backup…": "बैकअप पढ़ा जा रहा है…",
+    "Backup restored.": "बैकअप बहाल हो गया।",
     "The total balance adds up the balances of all unlocked wallets. It appears in a light card at the top of the TARA home screen.": "कुल शेष सभी अनलॉक वॉलेट के शेष का जोड़ है। यह TARA की होम स्क्रीन पर सबसे ऊपर हल्के रंग के कार्ड में दिखता है।",
     "When TARA opens, all unlocked wallets refresh automatically. Locked wallets with background sync set up refresh afterwards.": "TARA खोलते ही सभी अनलॉक वॉलेट अपने आप अपडेट होते हैं। इसके बाद वे लॉक वॉलेट अपडेट होते हैं जिनके लिए पृष्ठभूमि में सिंक चालू है।",
     "The blockchain source provides incoming and outgoing transactions for a wallet’s addresses. TARA uses these to calculate the balance in bitcoin or sats.": "ब्लॉकचेन डेटा स्रोत वॉलेट के पतों पर आने और वहाँ से जाने वाले लेनदेन देता है। इनसे TARA बिटकॉइन या सैट में शेष की गणना करता है।",
@@ -5021,6 +5043,8 @@ const translations = <String, Map<String, String>>{
         "बायोमेट्रिक उपलब्ध नहीं। पासवर्ड इस्तेमाल करें।",
   },
   "bn": {
+    "Reading backup…": "ব্যাকআপ পড়া হচ্ছে…",
+    "Backup restored.": "ব্যাকআপ পুনরুদ্ধার হয়েছে।",
     "The total balance adds up the balances of all unlocked wallets. It appears in a light card at the top of the TARA home screen.": "মোট ব্যালেন্স হল আনলক করা সব ওয়ালেটের ব্যালেন্সের যোগফল। এটি TARA-র হোম স্ক্রিনের একেবারে ওপরে হালকা রঙের একটি কার্ডে দেখা যায়।",
     "When TARA opens, all unlocked wallets refresh automatically. Locked wallets with background sync set up refresh afterwards.": "TARA খোলার সঙ্গে সঙ্গে আনলক করা সব ওয়ালেট স্বয়ংক্রিয়ভাবে আপডেট হয়। এরপর যেসব লক করা ওয়ালেটে পটভূমিতে সিঙ্ক চালু আছে, সেগুলি আপডেট হয়।",
     "The blockchain source provides incoming and outgoing transactions for a wallet’s addresses. TARA uses these to calculate the balance in bitcoin or sats.": "ব্লকচেইন তথ্যের উৎস ওয়ালেটের ঠিকানায় আসা ও সেখান থেকে যাওয়া লেনদেনের তথ্য দেয়। এগুলি থেকে TARA বিটকয়েন বা স্যাটে ব্যালেন্স হিসাব করে।",
@@ -5476,6 +5500,8 @@ const translations = <String, Map<String, String>>{
         "বায়োমেট্রিক নেই। পাসওয়ার্ড ব্যবহার করুন।",
   },
   "mr": {
+    "Reading backup…": "बॅकअप वाचत आहे…",
+    "Backup restored.": "बॅकअप पुनर्संचयित झाला.",
     "The total balance adds up the balances of all unlocked wallets. It appears in a light card at the top of the TARA home screen.": "एकूण शिल्लक म्हणजे अनलॉक केलेल्या सर्व वॉलेटमधील शिलकींची बेरीज. ती TARA च्या मुख्य स्क्रीनवर सर्वांत वर फिकट रंगाच्या कार्डमध्ये दिसते.",
     "When TARA opens, all unlocked wallets refresh automatically. Locked wallets with background sync set up refresh afterwards.": "TARA उघडल्यावर अनलॉक केलेली सर्व वॉलेट आपोआप अद्ययावत होतात. त्यानंतर पार्श्वभूमीतील समक्रमण सेट केलेली लॉक वॉलेट अद्ययावत होतात.",
     "The blockchain source provides incoming and outgoing transactions for a wallet’s addresses. TARA uses these to calculate the balance in bitcoin or sats.": "ब्लॉकचेन डेटा स्रोत वॉलेटच्या पत्त्यांवर येणारे आणि तिथून जाणारे व्यवहार पुरवतो. त्यांवरून TARA बिटकॉइन किंवा सॅटमध्ये शिल्लक मोजते.",
@@ -5931,6 +5957,8 @@ const translations = <String, Map<String, String>>{
         "बायोमेट्रिक उपलब्ध नाही. पासवर्ड वापरा.",
   },
   "vi": {
+    "Reading backup…": "Đang đọc bản sao lưu…",
+    "Backup restored.": "Đã khôi phục bản sao lưu.",
     "The total balance adds up the balances of all unlocked wallets. It appears in a light card at the top of the TARA home screen.": "Tổng số dư là tổng số dư của tất cả các ví đã mở khóa. Thông tin này nằm trong thẻ màu sáng ở đầu màn hình chính của TARA.",
     "When TARA opens, all unlocked wallets refresh automatically. Locked wallets with background sync set up refresh afterwards.": "Khi mở TARA, tất cả các ví đã mở khóa sẽ tự động cập nhật. Sau đó, các ví đang khóa đã thiết lập đồng bộ nền sẽ được cập nhật.",
     "The blockchain source provides incoming and outgoing transactions for a wallet’s addresses. TARA uses these to calculate the balance in bitcoin or sats.": "Nguồn dữ liệu blockchain cung cấp các giao dịch đến và đi từ các địa chỉ của ví. TARA dùng các giao dịch này để tính số dư theo bitcoin hoặc satoshi.",
@@ -6379,6 +6407,8 @@ const translations = <String, Map<String, String>>{
         "Sinh trắc học không khả dụng. Dùng mật khẩu.",
   },
   "tl": {
+    "Reading backup…": "Binabasa ang backup…",
+    "Backup restored.": "Naibalik na ang backup.",
     "The total balance adds up the balances of all unlocked wallets. It appears in a light card at the top of the TARA home screen.": "Ang kabuuang balanse ay ang pinagsamang balanse ng lahat ng naka-unlock na wallet. Makikita ito sa isang kard na may mapusyaw na kulay sa itaas ng pangunahing screen ng TARA.",
     "When TARA opens, all unlocked wallets refresh automatically. Locked wallets with background sync set up refresh afterwards.": "Pagbukas ng TARA, awtomatikong ina-update ang lahat ng naka-unlock na wallet. Kasunod nito ang mga naka-lock na wallet na may nakatakdang pag-sync sa background.",
     "The blockchain source provides incoming and outgoing transactions for a wallet’s addresses. TARA uses these to calculate the balance in bitcoin or sats.": "Ibinibigay ng pinagmumulan ng datos ng blockchain ang mga transaksiyong pumapasok at lumalabas sa mga address ng wallet. Ginagamit ito ng TARA para kalkulahin ang balanse sa bitcoin o sats.",
@@ -6821,6 +6851,8 @@ const translations = <String, Map<String, String>>{
         "Hindi available ang biometrics. Gamitin ang password.",
   },
   "sw": {
+    "Reading backup…": "Inasoma nakala rudufu…",
+    "Backup restored.": "Nakala rudufu imerejeshwa.",
     "The total balance adds up the balances of all unlocked wallets. It appears in a light card at the top of the TARA home screen.": "Salio la jumla ni jumla ya masalio ya pochi zote zilizofunguliwa. Linaonekana kwenye kadi yenye rangi nyepesi juu ya ukurasa wa mwanzo wa TARA.",
     "When TARA opens, all unlocked wallets refresh automatically. Locked wallets with background sync set up refresh afterwards.": "TARA inapofunguliwa, pochi zote zilizofunguliwa husasishwa kiotomatiki. Kisha pochi zilizofungwa ambazo zimesanidiwa kusawazishwa chinichini husasishwa.",
     "The blockchain source provides incoming and outgoing transactions for a wallet’s addresses. TARA uses these to calculate the balance in bitcoin or sats.": "Chanzo cha data ya mnyororo wa bloku hutoa miamala inayoingia na kutoka kwenye anwani za pochi. TARA hutumia miamala hiyo kukokotoa salio kwa bitcoin au satoshi.",
@@ -7272,6 +7304,8 @@ const translations = <String, Map<String, String>>{
         "Biometriki haipatikani. Tumia nenosiri.",
   },
   "ha": {
+    "Reading backup…": "Ana karanta madadin…",
+    "Backup restored.": "An dawo da madadin.",
     "The total balance adds up the balances of all unlocked wallets. It appears in a light card at the top of the TARA home screen.": "Jimillar ma’auni ita ce haɗin kuɗin da ke cikin duk walat ɗin da aka buɗe. Ana nuna ta a kati mai launi mai haske a saman shafin farko na TARA.",
     "When TARA opens, all unlocked wallets refresh automatically. Locked wallets with background sync set up refresh afterwards.": "Idan an buɗe TARA, ana sabunta duk walat ɗin da aka buɗe kai tsaye. Bayan haka ana sabunta walat ɗin da ke kulle waɗanda aka saita su yi aiki a bayan fage.",
     "The blockchain source provides incoming and outgoing transactions for a wallet’s addresses. TARA uses these to calculate the balance in bitcoin or sats.": "Tushen bayanan blockchain yana ba da ma’amalolin kuɗin da suka shigo ko suka fita ta adiresoshin walat. Da su TARA ke lissafa kuɗin da ke walat a bitcoin ko satoshi.",
@@ -7721,6 +7755,8 @@ const translations = <String, Map<String, String>>{
         "Ba a samun biometrics. Yi amfani da kalmar sirri.",
   },
   "pcm": {
+    "Reading backup…": "TARA dey read di backup…",
+    "Backup restored.": "TARA don restore di backup.",
     "The total balance adds up the balances of all unlocked wallets. It appears in a light card at the top of the TARA home screen.": "Total balance na all the money for the wallets wey dey unlocked, added together. E dey show for light-colour card for the top of TARA home screen.",
     "When TARA opens, all unlocked wallets refresh automatically. Locked wallets with background sync set up refresh afterwards.": "Once TARA open, all the wallets wey dey unlocked go update by themselves. After that, locked wallets wey get background sync set up go update.",
     "The blockchain source provides incoming and outgoing transactions for a wallet’s addresses. TARA uses these to calculate the balance in bitcoin or sats.": "The blockchain source dey supply transactions wey enter or comot from wallet addresses. TARA dey use dem work out the balance for bitcoin or sats.",
@@ -8169,6 +8205,8 @@ const translations = <String, Map<String, String>>{
         "Biometrics no dey available. Use password.",
   },
   "te": {
+    "Reading backup…": "బ్యాకప్ చదువుతోంది…",
+    "Backup restored.": "బ్యాకప్ పునరుద్ధరించబడింది.",
     "The total balance adds up the balances of all unlocked wallets. It appears in a light card at the top of the TARA home screen.": "అన్‌లాక్ చేసిన అన్ని వాలెట్ల నిల్వల మొత్తం ఇక్కడ కనిపిస్తుంది. TARA హోమ్ స్క్రీన్ పైభాగంలో లేత రంగు కార్డులో దీన్ని చూపిస్తుంది.",
     "When TARA opens, all unlocked wallets refresh automatically. Locked wallets with background sync set up refresh afterwards.": "TARA తెరిచినప్పుడు అన్‌లాక్ చేసిన వాలెట్లన్నీ స్వయంచాలకంగా నవీకరించబడతాయి. ఆ తర్వాత నేపథ్య సమకాలీకరణను ఏర్పాటు చేసిన లాక్ అయిన వాలెట్లు నవీకరించబడతాయి.",
     "The blockchain source provides incoming and outgoing transactions for a wallet’s addresses. TARA uses these to calculate the balance in bitcoin or sats.": "వాలెట్ చిరునామాలకు వచ్చిన, వాటి నుంచి వెళ్లిన లావాదేవీలను బ్లాక్‌చెయిన్ డేటా మూలం అందిస్తుంది. వాటితో TARA నిల్వను బిట్‌కాయిన్ లేదా సాట్స్‌లో లెక్కిస్తుంది.",
@@ -8623,6 +8661,8 @@ const translations = <String, Map<String, String>>{
         "బయోమెట్రిక్ అందుబాటులో లేదు. పాస్‌వర్డ్ వాడండి.",
   },
   "ta": {
+    "Reading backup…": "காப்புப்பிரதி படிக்கப்படுகிறது…",
+    "Backup restored.": "காப்புப்பிரதி மீட்டமைக்கப்பட்டது.",
     "The total balance adds up the balances of all unlocked wallets. It appears in a light card at the top of the TARA home screen.": "திறக்கப்பட்ட எல்லாப் பணப்பைகளின் இருப்புகளையும் கூட்டினால் கிடைப்பதே மொத்த இருப்பு. இது TARA முகப்புத் திரையின் மேலே வெளிர் நிற அட்டையில் தெரியும்.",
     "When TARA opens, all unlocked wallets refresh automatically. Locked wallets with background sync set up refresh afterwards.": "TARA திறக்கும்போது திறந்துள்ள எல்லாப் பணப்பைகளும் தானாகப் புதுப்பிக்கப்படும். அதன் பிறகு பின்னணி ஒத்திசைவு அமைக்கப்பட்ட பூட்டிய பணப்பைகள் புதுப்பிக்கப்படும்.",
     "The blockchain source provides incoming and outgoing transactions for a wallet’s addresses. TARA uses these to calculate the balance in bitcoin or sats.": "பணப்பையின் முகவரிகளுக்கு வந்த மற்றும் அவற்றிலிருந்து சென்ற பரிவர்த்தனைகளை பிளாக்செயின் தரவு மூலம் வழங்குகிறது. அவற்றைக் கொண்டு பிட்காயின் அல்லது சாட்களில் இருப்பை TARA கணக்கிடுகிறது.",
@@ -9070,6 +9110,8 @@ const translations = <String, Map<String, String>>{
         "உயிரளவியல் கிடைக்கவில்லை. கடவுச்சொல்லைப் பயன்படுத்தவும்.",
   },
   "pnb": {
+    "Reading backup…": "بیک اپ پڑھیا جا ریا اے…",
+    "Backup restored.": "بیک اپ بحال ہو گیا اے۔",
     "The total balance adds up the balances of all unlocked wallets. It appears in a light card at the top of the TARA home screen.": "کُل بیلنس سارے کھلے والٹاں دے بیلنس دا جوڑ اے۔ ایہہ TARA دی ہوم سکرین دے اُتے ہلکے رنگ دے کارڈ وچ نظر آؤندا اے۔",
     "When TARA opens, all unlocked wallets refresh automatically. Locked wallets with background sync set up refresh afterwards.": "TARA کھلدیاں ای سارے کھلے والٹ آپے اپ ڈیٹ ہو جاندے نیں۔ فیر اوہ بند والٹ اپ ڈیٹ ہُندے نیں جنہاں لئی پچھوکڑ وچ سنک چالو اے۔",
     "The blockchain source provides incoming and outgoing transactions for a wallet’s addresses. TARA uses these to calculate the balance in bitcoin or sats.": "بلاک چین دا ذریعہ والٹ دے پتیاں تے آؤن تے اوتھوں جان والے لین دین دی جانکاری دیندا اے۔ TARA ایس توں بٹ کوائن یا سیٹس وچ بیلنس کڈھدا اے۔",
@@ -9522,6 +9564,8 @@ const translations = <String, Map<String, String>>{
         "بائیومیٹرک نئیں ملدا۔ پاس ورڈ ورتو۔",
   },
   "arz": {
+    "Reading backup…": "بنقرا النسخة الاحتياطية…",
+    "Backup restored.": "النسخة الاحتياطية رجعت.",
     "The total balance adds up the balances of all unlocked wallets. It appears in a light card at the top of the TARA home screen.": "الرصيد الإجمالي هو مجموع أرصدة كل المحافظ المفتوحة. بيظهر في كارت لونه فاتح فوق في شاشة TARA الرئيسية.",
     "When TARA opens, all unlocked wallets refresh automatically. Locked wallets with background sync set up refresh afterwards.": "أول ما TARA يتفتح، كل المحافظ المفتوحة بتتحدّث تلقائي. بعدها بتتحدّث المحافظ المقفولة اللي متظبّطلها المزامنة في الخلفية.",
     "The blockchain source provides incoming and outgoing transactions for a wallet’s addresses. TARA uses these to calculate the balance in bitcoin or sats.": "مصدر بيانات البلوك تشين بيوفّر المعاملات اللي داخلة لعناوين المحفظة واللي خارجة منها. TARA بيحسب منها الرصيد بالبيتكوين أو الساتوشي.",
@@ -9979,6 +10023,8 @@ const translations = <String, Map<String, String>>{
         "البصمة مش متاحة. استخدم كلمة السر.",
   },
   "yue": {
+    "Reading backup…": "讀緊備份…",
+    "Backup restored.": "已還原備份。",
     "The total balance adds up the balances of all unlocked wallets. It appears in a light card at the top of the TARA home screen.": "總結餘係所有已解鎖銀包嘅結餘總和。佢會顯示喺 TARA 首頁頂部嘅淺色卡片。",
     "When TARA opens, all unlocked wallets refresh automatically. Locked wallets with background sync set up refresh afterwards.": "打開 TARA 嗰陣，所有已解鎖銀包都會自動更新。已鎖定而又設定咗背景同步嘅銀包會跟住更新。",
     "The blockchain source provides incoming and outgoing transactions for a wallet’s addresses. TARA uses these to calculate the balance in bitcoin or sats.": "區塊鏈資料來源提供銀包地址嘅收款同付款紀錄。TARA 會按呢啲紀錄計出以比特幣或者聰表示嘅結餘。",

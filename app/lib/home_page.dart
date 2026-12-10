@@ -165,7 +165,11 @@ class _HomePageState extends State<HomePage> {
                       title: Text(
                         tr(c, 'Backup ausgewählt', 'Backup selected'),
                       ),
-                      onTap: () => restoreBackup(c, controller),
+                      onTap: () => restoreBackup(
+                        c,
+                        controller,
+                        controller.pendingBackup!,
+                      ),
                       trailing: IconButton(
                         tooltip: tr(c, 'Verwerfen', 'Dismiss'),
                         onPressed: controller.cancelImport,

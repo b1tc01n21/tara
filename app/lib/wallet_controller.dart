@@ -2373,9 +2373,7 @@ class WalletController extends ChangeNotifier {
     }
   }
 
-  Future<void> chooseBackup() async {
-    final bytes = await store.pickBackup();
-    if (_disposed || bytes == null) return;
+  void deferBackup(Uint8List bytes) {
     pendingBackup = bytes;
     _notify();
   }

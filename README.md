@@ -14,6 +14,8 @@ https://github.com/b1tc01n21/tara
 
 On first launch, choose your data sources. TARA can use a mempool instance on your Umbrel, public providers or a server you specify. Enable only local blockchain sources to keep address lookups on your Umbrel. External blockchain providers can see the addresses or script hashes they receive. You can change the sources and their priority in **Settings**.
 
+For an existing installation, open TARA in the Umbrel App Store and choose **Update**. The store package and GitHub release use the same version. [Release history](CHANGELOG.md)
+
 ## Wallet overview
 
 - View balances in BTC or sats. Enable a price source to see their approximate value in your preferred currency.

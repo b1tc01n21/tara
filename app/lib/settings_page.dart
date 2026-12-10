@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
@@ -27,23 +28,72 @@ Future<void> pickAndRestoreBackup(
   BuildContext c,
   WalletController controller,
 ) async {
+  final navigator = Navigator.of(c, rootNavigator: true);
+  if (controller.pendingBackup != null) controller.cancelImport();
+  var cancelled = false;
+  final reading = DialogRoute<void>(
+    context: c,
+    barrierDismissible: false,
+    builder: (context) => AlertDialog(
+      content: Row(
+        children: [
+          const TaraActivity(size: 20),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Text(
+              tr(context, 'Backup wird gelesen …', 'Reading backup…'),
+            ),
+          ),
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: () {
+            cancelled = true;
+            Navigator.pop(context);
+          },
+          child: Text(tr(context, 'Abbrechen', 'Cancel')),
+        ),
+      ],
+    ),
+  );
+  unawaited(navigator.push(reading));
+  final Uint8List? bytes;
   try {
-    await controller.chooseBackup();
-    if (c.mounted && controller.pendingBackup != null) {
-      await restoreBackup(c, controller);
-    }
+    bytes = await controller.store.pickBackup();
   } catch (error) {
-    if (c.mounted) toast(c, failureText(c, error));
+    if (reading.isCurrent && navigator.mounted) {
+      navigator.removeRoute(reading);
+      toast(navigator.context, failureText(navigator.context, error));
+    }
+    return;
   }
+  if (!navigator.mounted || cancelled) return;
+  final interrupted = !reading.isCurrent;
+  if (reading.isActive) navigator.removeRoute(reading);
+  if (bytes == null) return;
+  // A system file picker can background a protected app and close its routes.
+  // Keep only the encrypted file so the user can resume after unlocking.
+  if (controller.appLocked || controller.backgrounded || interrupted) {
+    controller.deferBackup(bytes);
+    return;
+  }
+  await restoreBackup(navigator.context, controller, bytes);
 }
 
-Future<void> restoreBackup(BuildContext c, WalletController controller) async {
-  final bytes = controller.pendingBackup;
-  if (bytes == null) return;
-  final accepted = await confirm(
+Future<void> restoreBackup(
+  BuildContext c,
+  WalletController controller,
+  Uint8List bytes,
+) async {
+  if (identical(bytes, controller.pendingBackup)) controller.cancelImport();
+  final navigator = Navigator.of(c, rootNavigator: true);
+  final restored = await passwordAction(
     c,
-    tr(c, 'Backup wiederherstellen?', 'Restore backup?'),
-    tr(
+    title: tr(c, 'Backup entsperren', 'Unlock backup'),
+    submitLabel: tr(c, 'Backup importieren', 'Import backup'),
+    action: (password) => controller.importBackup(bytes, password),
+    explanation: tr(
       c,
       kIsWeb
           ? 'Der Import ersetzt deine Wallets und Einstellungen. Deine Wallet-Passwörter gelten weiterhin. Enthält das Backup ein App-Passwort, entsperrst du TARA anschließend damit.'
@@ -52,21 +102,15 @@ Future<void> restoreBackup(BuildContext c, WalletController controller) async {
           ? 'Restoring replaces your wallets and settings. Your wallet passwords still apply. If the backup includes an app password, use it to unlock TARA afterwards.'
           : 'Wallets and settings in this file replace all current wallets and settings. Create a backup first if needed. Separate wallet passwords are still required; your local app password is retained.',
     ),
-    tr(c, 'Weiter', 'Continue'),
   );
-  if (!accepted || !c.mounted) return;
-  final restored = await passwordAction(
-    c,
-    title: tr(c, 'Backup entsperren', 'Unlock backup'),
-    action: (password) => controller.importBackup(bytes, password),
-  );
-  if (restored && c.mounted && controller.appLocked) {
-    Navigator.of(c).popUntil((route) => route.isFirst);
-  }
+  if (!restored || !navigator.mounted) return;
+  if (controller.appLocked) navigator.popUntil((route) => route.isFirst);
+  final context = navigator.context;
+  toast(context, tr(context, 'Backup wiederhergestellt.', 'Backup restored.'));
 }
 
 const _displayVersion = kIsWeb
-    ? String.fromEnvironment('FLUTTER_BUILD_NAME', defaultValue: '1.0.0')
+    ? String.fromEnvironment('FLUTTER_BUILD_NAME', defaultValue: '1.0.1')
     : '0.1.0';
 
 Route<void> settingsRoute(WalletController controller) => kIsWeb
@@ -371,16 +415,8 @@ class _SettingsPageState extends State<SettingsPage> {
     }
   }
 
-  Future<void> chooseImport() async {
-    try {
-      await widget.controller.chooseBackup();
-    } catch (e) {
-      if (mounted) setState(() => error = e);
-    }
-    if (mounted && widget.controller.pendingBackup != null) {
-      await restoreBackup(context, widget.controller);
-    }
-  }
+  Future<void> chooseImport() =>
+      pickAndRestoreBackup(context, widget.controller);
 
   Future<void> password({bool remove = false}) async {
     final controller = widget.controller;

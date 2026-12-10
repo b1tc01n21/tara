@@ -274,7 +274,12 @@ class _BrowserVault
 
   @override
   Future<Uint8List?> pickBackup() async {
-    final file = await _pickBackupFile().toDart;
+    final web.File? file;
+    try {
+      file = await _pickBackupFile().toDart;
+    } catch (_) {
+      throw const VaultException('invalid_file');
+    }
     if (file == null) return null;
     if (file.size > VaultCipher.maxBackupFileBytes) {
       throw const VaultException('file_too_large');
