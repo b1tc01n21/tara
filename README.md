@@ -48,7 +48,7 @@ TARA tries the enabled providers from top to bottom. In this example, mempool on
 
 Set an app password, choose which wallets contribute to the total by unlocking them, and export your wallets and settings together in a password-protected backup.
 
-![TARA settings showing data sources, app password and encrypted backup controls](deploy/umbrel/gallery/settings.png)
+![TARA’s encrypted backup dialog with password and confirmation fields](deploy/umbrel/gallery/settings.png)
 
 </details>
 
