@@ -1,0 +1,10 @@
+{
+  "cipher" : "AES-256-GCM",
+  "ciphertext" : "KHIkY3p97ycjVKm0y6gSU5W4mktNGo4cSMd9YbrQyM3ZwtreaNA5DHXs7W7ODWWK0w==",
+  "format" : "TARA",
+  "iterations" : 600000,
+  "kdf" : "PBKDF2-HMAC-SHA256",
+  "nonce" : "ICEiIyQlJicoKSor",
+  "salt" : "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+  "version" : 1
+}

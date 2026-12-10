@@ -1,0 +1,15 @@
+name: tara_wallet
+description: Bitcoin-only watch-only wallet core. Native application in development.
+version: 0.1.0-dev.1
+publish_to: none
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+dependencies:
+  bip32: 2.0.0
+  bitcoin_base: 7.3.0
+  bs58check: 1.0.2
+  crypto: 3.0.6
+  pointycastle: 3.9.1
+dev_dependencies:
+  test: ^1.25.0
+  lints: ^5.0.0

@@ -1,0 +1,19 @@
+[package]
+name = "tara-web-worker"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+bitcoin = { version = "0.32.7", features = ["secp-lowmemory"] }
+pbkdf2 = "0.12.2"
+sha2 = "0.10.9"
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true
+panic = "abort"

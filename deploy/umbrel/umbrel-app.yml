@@ -1,0 +1,75 @@
+manifestVersion: 1
+id: tara-wallet
+name: TARA
+category: bitcoin
+version: "1.0.0"
+releaseNotes: >-
+  First public release of TARA for Umbrel. Track balances, transactions and
+  performance across multiple Bitcoin wallets, choose your data sources, and
+  back up wallets and settings in an encrypted file.
+tagline: Track Bitcoin wallets on your Umbrel
+description: >-
+  Track multiple Bitcoin wallets on your own Umbrel. See their balances, transactions
+  and performance over time. TARA uses public account keys to monitor wallets.
+  Private keys stay in the original wallet, where payments are signed.
+
+
+  Your Umbrel stores your wallets and settings. Choose local or public sources for
+  blockchain data and Bitcoin prices, and back up your wallets and settings in an
+  encrypted file. Two dashboard widgets show the combined balance of unlocked wallets
+  or the time of the latest transaction. TARA is free and uses no tracking.
+icon: https://raw.githubusercontent.com/b1tc01n21/tara/main/deploy/umbrel/icon.png
+developer: b1tc01n21
+website: http://gxlnrd3syk7b6pohku6zvq4ipsr44law2xgjqn6cxcou5movtom52bid.onion/en/tara/
+repo: https://github.com/b1tc01n21/tara
+support: https://github.com/b1tc01n21/tara/issues
+port: 18443
+dependencies: []
+environment:
+  - name: TARA_CHAIN_SOURCE
+    services: [web]
+    default: auto
+    options: [auto, local, mempool.space, blockstream, custom, electrum]
+    note: "In auto mode, TARA tries your local mempool first, then mempool.space. Choose local to use only your mempool. For custom or electrum, enter the server address below."
+  - name: TARA_CHAIN_URL
+    services: [web]
+    note: "For custom, enter the Esplora API base URL including /api. For electrum, use ssl://host:port or tcp://private-IPv4:port."
+  - name: TARA_PRICE_SOURCE
+    services: [web]
+    default: auto
+    options: [auto, local, mempool.space, coinbase, blockchain.info, coingecko, custom]
+    note: "In auto mode, TARA uses the selected mempool instance or detects one on your Umbrel. If an external feed supplies current prices, mempool still supplies historical prices."
+  - name: TARA_PRICE_URL
+    services: [web]
+    note: "For custom, enter the base URL of a mempool-compatible price API, such as https://prices.example/api. It supplies both current and historical prices."
+gallery:
+  - https://raw.githubusercontent.com/b1tc01n21/tara/main/deploy/umbrel/gallery/overview.png
+  - https://raw.githubusercontent.com/b1tc01n21/tara/main/deploy/umbrel/gallery/history.png
+  - https://raw.githubusercontent.com/b1tc01n21/tara/main/deploy/umbrel/gallery/settings.png
+path: ""
+
+widgets:
+  - id: activity
+    type: text-with-buttons
+    refresh: "10s"
+    endpoint: "web:8081/widgets/activity"
+    link: "/"
+    example:
+      type: text-with-buttons
+      title: "≈ 1,050.00 EUR"
+      text: "0.02100000 BTC"
+      buttons:
+        - { text: "2 Wallets", link: "/" }
+        - { text: "↙\u00a021\u2003↗\u00a00", link: "/" }
+  - id: transactions
+    type: text-with-buttons
+    refresh: "10s"
+    endpoint: "web:8081/widgets/transactions"
+    link: "/"
+    example:
+      type: text-with-buttons
+      title: "Latest transaction"
+      text: "21 min ago"
+      buttons:
+        - { text: "2 Wallets", link: "/" }
+        - { text: "↙\u00a021\u2003↗\u00a00", link: "/" }

@@ -1,0 +1,31 @@
+version: "3.7"
+services:
+  app_proxy:
+    environment:
+      APP_HOST: tara-wallet_web_1
+      APP_PORT: 8080
+      PROXY_AUTH_WHITELIST: "/tara-wallet-icon.png"
+  web:
+    image: node:24-alpine@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c
+    user: "1000:1000"
+    init: true
+    restart: on-failure
+    command: ["node", "/app/backend/server.mjs"]
+    environment:
+      TARA_MEMPOOL_HOST: "${APP_MEMPOOL_IP:-10.21.21.26}"
+      TARA_MEMPOOL_PORT: "${APP_MEMPOOL_PORT:-3006}"
+      TARA_MEMPOOL_INSTALLED: "${APP_TARA_WALLET_MEMPOOL_INSTALLED:-false}"
+      TARA_ELECTRS_HOST: "${APP_ELECTRS_NODE_IP:-10.21.21.10}"
+      TARA_ELECTRS_PORT: "${APP_ELECTRS_NODE_PORT:-50001}"
+      TARA_TOR_HOST: "${TOR_PROXY_IP:-10.21.21.11}"
+      TARA_TOR_PORT: "${TOR_PROXY_PORT:-9050}"
+      TARA_REQUIRE_SECURE_TRANSPORT: "external"
+      TARA_LOCAL_DOMAIN: "${DEVICE_DOMAIN_NAME:-umbrel.local}"
+      TARA_ONION_HOST: "${APP_HIDDEN_SERVICE}"
+      TARA_CHAIN_SOURCE: auto
+      TARA_PRICE_SOURCE: auto
+    volumes:
+      - "${APP_DATA_DIR}/hooks/runtime/web:/app/web:ro"
+      - "${APP_DATA_DIR}/hooks/runtime/backend:/app/backend:ro"
+      - "${APP_DATA_ROOT:-${APP_DATA_DIR}/data}/settings:/app/settings"
+      - "${APP_DATA_ROOT:-${APP_DATA_DIR}/data}/vault:/app/vault"

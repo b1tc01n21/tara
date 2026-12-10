@@ -1,0 +1,26 @@
+TARA Wallet for Umbrel – Terms of use
+© b1tc01n21
+
+1. Own use. Anyone may install, update, back up and use the official version on
+their own Umbrel for their own purposes free of charge. The published source
+code may be read and inspected.
+
+2. GitHub. For a public repository, the uses provided for in GitHub's Terms of
+Service, including forking on GitHub, are permitted. A fork grants no
+additional permission to distribute a separate edition.
+
+3. Official distribution. b1tc01n21 expressly permits the operator of the
+official Umbrel App Store to list TARA free of charge and to host and deliver
+official releases and updates. Umbrel may create and maintain the installation
+package and use TARA's name, logo, screenshots and description for the listing.
+b1tc01n21 may also distribute TARA through the publisher's own community store.
+
+4. Other uses. Modifying TARA code, incorporating it into other projects,
+redistributing or publishing original or modified editions as a third party,
+selling TARA, or offering it as a service to others (including free of charge)
+requires prior express permission from b1tc01n21, except as permitted above.
+The same applies to branding another app with TARA's name or logo.
+
+5. Scope. These terms apply to TARA's own code and project materials in the
+Umbrel edition. Third-party components are governed by their respective
+licenses. Mandatory statutory rights are unaffected.

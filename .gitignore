@@ -1,0 +1,7 @@
+.tooling/
+.dart_tool/
+build/
+dist/
+coverage/
+*.log
+.DS_Store
