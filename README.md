@@ -30,7 +30,7 @@ All balances, transactions and prices below are sample data.
 
 ![Two unlocked wallets in TARA with a combined balance of 0.21 BTC](deploy/umbrel/gallery/overview.png)
 
-**Value history.** Follow the BTC balance, wallet value in fiat and Bitcoin price over the same period. In this example, the remaining 0.021 BTC is worth approximately EUR 2,100 at the sample exchange rate.
+**Value history.** Follow the BTC balance, wallet value in fiat and Bitcoin price over the same period. In this example, the remaining 0.021 BTC is worth approximately USD 2,100 at the sample exchange rate.
 
 ![TARA value history chart with the wallet value, BTC balance and exchange rate](deploy/umbrel/gallery/history.png)
 
