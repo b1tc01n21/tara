@@ -66,7 +66,7 @@ The web build uses Flutter 3.47.8 with Dart 3.13.7, Bash, Python 3, gzip and tar
 bash scripts/build_web.sh
 ```
 
-The build produces `dist/tara-wallet/` and `dist/tara-wallet-umbrel.tar.gz`. The top-level `tara-wallet/` directory is the installable Umbrel community store package. Backend tests use Node.js 24. [Local installation and update guide](deploy/umbrel/README.md)
+The build produces `dist/tara-wallet/` and `dist/tara-wallet-umbrel-<version>.tar.gz` using the version in the Umbrel manifest. The same archive is available as `dist/tara-wallet-umbrel.tar.gz` for tools that use a fixed filename. The top-level `tara-wallet/` directory is the installable Umbrel community store package. Backend tests use Node.js 24. [Latest release and downloads](https://github.com/b1tc01n21/tara/releases/latest) · [Local installation and update guide](deploy/umbrel/README.md)
 
 ### Container image for Umbrel packaging
 

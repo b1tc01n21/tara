@@ -3,6 +3,7 @@
 ## 1.0.4 · 2026-12-10
 
 - Hiding amounts keeps the latest transaction visible in the total balance card. The card stays the same height when switching between hidden and visible amounts.
+- The Umbrel download now includes the release version in its filename. The existing download link also remains available.
 
 ## 1.0.3 · 2026-12-10
 

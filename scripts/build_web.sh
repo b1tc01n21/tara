@@ -78,12 +78,15 @@ fi
 COPYFILE_DISABLE=1 tar "${archive_owner[@]}" -czf "$stage/package.tar.gz" --exclude='.last_build_id' \
   --exclude='.DS_Store' --exclude='*.js.symbols' --exclude='skwasm*' --exclude='wimp.*' \
   -C "$stage" tara-wallet
-mv "$stage/package.tar.gz" "$root/dist/tara-wallet-umbrel.tar.gz"
+release_archive="$root/dist/tara-wallet-umbrel-$version.tar.gz"
+mv "$stage/package.tar.gz" "$release_archive"
+cp "$release_archive" "$stage/latest.tar.gz"
+mv "$stage/latest.tar.gz" "$root/dist/tara-wallet-umbrel.tar.gz"
 mkdir "$stage/publish"
-tar -xzf "$root/dist/tara-wallet-umbrel.tar.gz" -C "$stage/publish"
+tar -xzf "$release_archive" -C "$stage/publish"
 if [[ -d "$root/dist/tara-wallet" ]]; then mv "$root/dist/tara-wallet" "$stage/previous"; fi
 if ! mv "$stage/publish/tara-wallet" "$root/dist/tara-wallet"; then
   if [[ -d "$stage/previous" ]]; then mv "$stage/previous" "$root/dist/tara-wallet"; fi
   exit 1
 fi
-echo "$root/dist/tara-wallet-umbrel.tar.gz"
+echo "$release_archive"
