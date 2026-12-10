@@ -176,9 +176,10 @@ export function sharedVault(directory, settings, settingsChanged) {
           info = {empty:state.empty};
         } finally { plain.fill(0); }
       }
-      const restore = !patch && info.restore;
+      let restore = !patch && info.restore;
       if (restore) {
         if (Buffer.byteLength(JSON.stringify(restore)) > 65536) return finish(413);
+        try { restore = settings.compatibleSettings(restore); } catch { return finish(400); }
         const status = settings.check(restore);
         if (status !== 200) return finish(status);
       }
@@ -190,7 +191,7 @@ export function sharedVault(directory, settings, settingsChanged) {
       // has persisted a newer revision in sources.json.
       const retained = restore || (journalSources && settings.read().revision === journalSources.revision + 1
         ? journalSources : undefined);
-      if (retained && !restore) {
+      if (retained) {
         const original = body;
         body = Buffer.from(JSON.stringify({...JSON.parse(original), restoreSources:retained}));
         original.fill(0);

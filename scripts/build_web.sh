@@ -22,7 +22,14 @@ mkdir -p "$runtime"
 version="$(awk '$1 == "version:" {gsub(/"/, "", $2); print $2; exit}' "$root/deploy/umbrel/umbrel-app.yml")"
 : "${version:?Umbrel app version missing}"
 flutter --suppress-analytics build web --release --no-pub --no-web-resources-cdn \
-  --no-wasm-dry-run --dart-define=TARA_WEB_FONT_MANIFEST=true --dart-define=TARA_LICENSE_INDEX=true --build-name "$version" --output "$runtime/web"
+  --no-wasm-dry-run --dart-define=TARA_WEB_FONT_MANIFEST=true --dart-define=TARA_LICENSE_INDEX=true --dart-define="TARA_RELEASE_VERSION=$version" --build-name "$version" --output "$runtime/web"
+python3 - "$version" "$runtime/web/version.json" <<'PYVERSION'
+import json, sys
+from pathlib import Path
+
+if json.loads(Path(sys.argv[2]).read_text())['version'] != sys.argv[1]:
+    raise SystemExit('Flutter package version differs from the Umbrel manifest')
+PYVERSION
 # Register web-only fonts in the engine's initial batch. The mobile app uses
 # system fonts, so these families belong in the web manifest only.
 python3 - "$runtime/web/assets" <<'PY'

@@ -53,6 +53,48 @@ export function settingsStore(env, directory) {
           new Set(list.map(row => row.id)).size === list.length;
     });
   }
+  // Migrate saved settings at the persistence boundary. Normal UI writes still
+  // have to match the current schema. Never opt into a new external provider.
+  function compatibleSettings(input) {
+    if (!input || typeof input !== 'object' || Array.isArray(input)) throw Error('Invalid settings');
+    const next = {backfill:false, ...input};
+    if (!('priority' in next)) {
+      if (typeof next.chain !== 'string' || typeof next.price !== 'string' || typeof next.fallback !== 'boolean')
+        throw Error('Invalid legacy settings');
+      // Preserve the installed legacy policy for a known source; a retired
+      // source must not silently enable external replacements.
+      const legacy = legacyPriority({...next, chain:chains.includes(next.chain) ? next.chain : 'local'});
+      if (!chains.includes(next.chain)) legacy.chain = rows(available.chain, ['local']);
+      if (!prices.includes(next.price)) legacy.price = rows(available.price, []);
+      next.priority = legacy;
+    }
+    const saved = next.priority;
+    if (!saved || typeof saved !== 'object' || Array.isArray(saved) || !Object.keys(saved).length)
+      throw Error('Invalid source choices');
+    const priority = {};
+    for (const [kind, ids] of Object.entries(available)) {
+      const entries = Object.hasOwn(saved, kind) ? saved[kind] : [];
+      if (!Array.isArray(entries)) throw Error('Invalid source list');
+      const list = [];
+      for (const row of entries) {
+        if (!row || typeof row.id !== 'string' || !row.id) throw Error('Invalid source');
+        if (!ids.includes(row.id)) continue;
+        if (typeof row.enabled !== 'boolean') throw Error('Invalid source selection');
+        if (row.url !== undefined) configuredUrl(row.url, row.id.startsWith('electrum'));
+        list.push({...row, enabled:row.enabled && !!(row.url || defaults[kind][row.id])});
+      }
+      if (kind === 'chain' && !list.some(row => row.enabled)) {
+        if (Object.hasOwn(saved, kind) && !entries.some(row => row.enabled === true))
+          throw Error('No selected blockchain source');
+        const local = list.find(row => row.id === 'local');
+        // Use the built-in local node, even if a disabled entry had a custom URL.
+        if (local) {local.enabled = true; delete local.url;}
+        else list.unshift({id:'local', enabled:true});
+      }
+      priority[kind] = list;
+    }
+    return {...next, priority};
+  }
   const path = join(directory, 'sources.json');
   let current;
   function validate(s, stored = false) {
@@ -70,7 +112,8 @@ export function settingsStore(env, directory) {
   function read() {
     if (!current) {
       try {
-        const saved = JSON.parse(readFileSync(path, 'utf8'));
+        let saved = JSON.parse(readFileSync(path, 'utf8'));
+        if (!validate(saved, true)) saved = compatibleSettings(saved);
         if (!validate(saved, true) || !saved.revision)
           throw Error('Invalid stored settings');
         current = saved;
@@ -129,6 +172,7 @@ export function settingsStore(env, directory) {
   }
   // The vault journal already persists these settings in its authenticated record.
   function restore(input) {
+    if (!validate(input, true)) input = compatibleSettings(input);
     if (!validate(input, true)) throw Error('Invalid stored source choices');
     current = normalized(input);
   }
@@ -144,5 +188,5 @@ export function settingsStore(env, directory) {
     current = next;
     return 200;
   }
-  return {read, check, save, restore};
+  return {read, check, save, restore, compatibleSettings};
 }

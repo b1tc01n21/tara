@@ -110,7 +110,7 @@ Future<void> restoreBackup(
 }
 
 const _displayVersion = kIsWeb
-    ? String.fromEnvironment('FLUTTER_BUILD_NAME', defaultValue: '1.0.1')
+    ? String.fromEnvironment('TARA_RELEASE_VERSION', defaultValue: 'dev')
     : '0.1.0';
 
 Route<void> settingsRoute(WalletController controller) => kIsWeb

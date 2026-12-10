@@ -195,3 +195,46 @@ test('a deployment explicitly requiring HTTPS on the LAN keeps enforcing it', as
   assert.equal((await request('/api/vault', 'umbrel.local', 'https')).status, 204);
   assert.equal((await request('/api/vault', onion, 'http')).status, 204);
 });
+
+test('older backup source choices survive retirement, new groups and restart', async t => {
+  const dir = await directory(t);
+  const api = await start(t, dir);
+  const settings = api.url.replace('/vault', '/settings');
+  const available = (await (await fetch(settings)).json()).defaultUrls;
+  const prior = await api.put('"empty"', fixture('before'));
+  const tag = prior.headers.get('etag');
+  const old = {
+    revision: 0,
+    priority: {
+      chain: [{id:'retired-index', enabled:true}, {id:'local', enabled:false}],
+      price: [{id:'coinbase', enabled:true}, {id:'retired-quote', enabled:true},
+        {id:'blockchain.info', enabled:true}],
+      retiredGroup: [{id:'ignored'}],
+    },
+  };
+  const upload = restoreSources => api.put(tag, JSON.stringify({...JSON.parse(fixture('after')), restoreSources}));
+  for (const bad of [null, 'yes', {id:'local', enabled:false}, {id:'local', enabled:'yes'}, {id:'local', enabled:false, url:'ftp://example.org'}]) {
+    const invalid = {...old, priority:{...old.priority, chain:[bad]}};
+    assert.equal((await upload(invalid)).status,400);
+    assert.deepEqual(await (await api.get()).json(), JSON.parse(fixture('before')));
+  }
+  assert.equal((await upload(old)).status,204);
+  const reopened = await start(t,dir);
+  const cfg = await (await fetch(reopened.url.replace('/vault','/settings'))).json();
+  assert.deepEqual(cfg.priority.chain.filter(row=>row.enabled),[{id:'local', enabled:true}]);
+  assert.deepEqual(cfg.priority.price.filter(row=>row.enabled).map(row=>row.id),['coinbase','blockchain.info']);
+  assert.ok(cfg.priority.history.every(row=>!row.enabled));
+  assert.equal(cfg.backfill,false);
+  for (const group of ['chain','price','history']) {
+    assert.deepEqual(cfg.priority[group].map(row=>row.id).sort(),Object.keys(available[group]).sort());
+  }
+  assert.equal((await (await reopened.get()).json()).data.accounts[0].label,'after');
+  const savedTag = (await reopened.get()).headers.get('etag');
+  const legacy = {chain:'local', price:'coinbase', fallback:false, revision:cfg.revision};
+  const restoreLegacy = {...JSON.parse(fixture('legacy')), restoreSources:legacy};
+  assert.equal((await reopened.put(savedTag, JSON.stringify(restoreLegacy))).status,204);
+  const migrated = await (await fetch(reopened.url.replace('/vault','/settings'))).json();
+  assert.deepEqual(migrated.priority.chain.filter(row=>row.enabled).map(row=>row.id), ['local']);
+  assert.deepEqual(migrated.priority.price.filter(row=>row.enabled).map(row=>row.id), ['coinbase']);
+
+});

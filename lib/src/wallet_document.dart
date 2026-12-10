@@ -69,8 +69,22 @@ class WalletPreferences {
       };
 
   factory WalletPreferences.fromJson(Map<String, dynamic> json) {
+    const defaults = WalletPreferences();
+    // Only missing preference fields receive defaults. Present values, wallet
+    // identities, keys and encrypted records still undergo full validation.
+    json = {
+      'endpoint': defaults.endpoint,
+      'gapLimit': defaults.gapLimit,
+      'unit': defaults.unit,
+      'fiat': defaults.fiat,
+      'currency': defaults.currency,
+      'language': defaults.language,
+      'fallback': defaults.fallback,
+      ...json,
+    };
+    final defaultsRevision = json['connectionDefaultsVersion'];
     if (json.containsKey('connectionDefaultsVersion') &&
-        !const [2, 3].contains(json['connectionDefaultsVersion'])) {
+        (defaultsRevision is! int || defaultsRevision < 1)) {
       throw const VaultException('invalid_file');
     }
     final endpoint = _string(json['endpoint'], 2048);
@@ -87,7 +101,7 @@ class WalletPreferences {
     ElectrumEndpoint.parse(electrumUrl);
     // One-time upgrade of built-in REST defaults. Preserve own nodes and any
     // explicit REST selection saved after this revision.
-    if (json['connectionDefaultsVersion'] != 3 &&
+    if ((defaultsRevision == null || (defaultsRevision as int) < 3) &&
         protocol == BlockchainProtocol.esplora &&
         {BlockchainSettings.defaultUrl, BlockchainSettings.blockstreamUrl}
             .contains(ApiEndpoint.parse(endpoint).toString()) &&
@@ -355,7 +369,9 @@ class WalletDocument {
       throw const VaultException('unsupported_file');
     }
     return WalletDocument(
-      preferences: WalletPreferences.fromJson(_map(json['preferences'])),
+      preferences: WalletPreferences.fromJson(json.containsKey('preferences')
+          ? _map(json['preferences'])
+          : const {}),
       records: _list(json['accounts'], 100)
           .map((value) =>
               AccountRecord.fromJson(_map(value), portable: portable))

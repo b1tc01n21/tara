@@ -1,5 +1,11 @@
 # TARA for Umbrel
 
+## 1.0.2 · 2026-12-10
+
+- The Umbrel manifest now supplies the version shown in TARA and in the built web package. A catalog update helper detects and moves aside an old local test listing that can hide the published update.
+- Restoring an older backup applies defaults for missing optional preferences and ignores retired providers. Available providers retain their order and choices. New external providers stay disabled. If every restored blockchain provider is unavailable, TARA uses the built-in local node.
+- Password protection, encrypted wallet records and wallet identities still have to pass validation before the restore can replace existing data.
+
 ## 1.0.1 · 2026-12-10
 
 - Fixed backup file selection in the browser. The restore dialog shows when TARA is reading the file and then asks for the backup password.

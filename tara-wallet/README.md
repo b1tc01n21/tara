@@ -4,48 +4,23 @@ TARA monitors Bitcoin mainnet wallets using public account keys. On first launch
 
 The terms of use allow free use on your own Umbrel and distribution through the official Umbrel App Store. TARA’s source code is available for inspection. The full terms and third-party licenses are available in **Settings → Licenses**.
 
-## Test a local package
+## Install and update
 
-1. Install TARA on your Umbrel. To use local blockchain data, install **mempool** from the Umbrel App Store and wait for Bitcoin and electrs to finish syncing.
-2. If the earlier Docker Compose preview is running, export an encrypted `.tara` backup from the preview first. Then run `docker compose stop` in the preview directory on your Umbrel to free port 18443.
-3. **Copy the package to your Umbrel.** Connect your computer to the same network. Replace `umbrel.local` in the commands below if you use a different local hostname or IP address.
+Add `https://github.com/b1tc01n21/tara` under **Community App Stores**, then open TARA and select **Install**. Existing installations use **Update** in the store. Umbrel periodically refreshes its catalog. Reopen TARA after updating.
 
-   On a Mac, find `tara-wallet-umbrel.tar.gz` in Finder and double-click to extract it. Open Terminal with **⌘ + Space**, type `Terminal` and press **Return**. Type `cd` followed by a space, drag the extracted **tara-wallet** folder into Terminal and press **Return**. Paste the following line and press **Return**.
-
-   ```sh
-   test -f ./umbrel-app.yml && rsync -av ./ umbrel@umbrel.local:/home/umbrel/umbrel/app-stores/getumbrel-umbrel-apps-github-53f74447/tara-wallet/ && echo "TARA was copied to your Umbrel."
-   ```
-
-   On the first connection, confirm the host key belongs to your Umbrel before accepting it. At the password prompt, enter your Umbrel login password and press **Return**. The terminal hides the characters as you type. When the copy completes, continue with step 4. [Umbrel SSH access](https://umbrel.com/support/advanced/ssh-access)
-
-4. **Install the copied app.** In your Umbrel browser session, open **Settings → Advanced settings → Terminal**, choose **umbrelOS** and run the following command. Enter your Umbrel login password if prompted.
-
-   ```sh
-   sudo umbreld client apps.install.mutate --appId tara-wallet
-   ```
-
-5. Open **TARA** from the Umbrel home screen. The tile uses the connection selected by Umbrel. Local HTTP works without setting up a certificate and sends data unencrypted over the local network. Use HTTPS or the app’s onion address in Tor Browser for an encrypted connection.
-6. Choose your data sources and fallbacks, then select **Save and open wallet**. Add the public account key (xpub) from a wallet you know and compare its balance. The switch beside the amount cycles between BTC, sats and fiat when available. Select the wallet row or the amount to view its history.
-
-The local catalog entry is for device testing. A catalog update may replace it. The archive contains the files needed to copy it again. During installation, Umbrel downloads the Node.js image pinned in the package. TARA users do not need a container registry account.
-
-## Update an existing local installation
-
-Run this command from the project root to copy the build and update TARA.
+Earlier development installations copied a test package into the default catalog. When two catalogs list the same app ID, Umbrel can choose the older one for updates. To check and update an existing installation, run this command from the TARA source checkout on a computer with SSH access to the Umbrel:
 
 ```sh
-rsync -av dist/tara-wallet/ umbrel@umbrel.local:/home/umbrel/umbrel/app-stores/getumbrel-umbrel-apps-github-53f74447/tara-wallet/ && ssh -t umbrel@umbrel.local 'sudo umbreld client apps.update.mutate --appId tara-wallet'
+bash scripts/update_umbrel.sh
 ```
 
-If you extracted the archive elsewhere, copy it as in step 3. Then open **Settings → Advanced settings → Terminal → umbrelOS** and run:
+The helper compares the installed manifest and the catalog Umbrel will use. If necessary, it registers the publisher’s store and waits for its release to appear. It moves only a matching untracked 0.1.x test listing to a recovery directory outside the catalog. Umbrel then updates the installed app in place. The helper prints the resulting version. An optional argument selects another SSH destination.
 
-```sh
-sudo umbreld client apps.update.mutate --appId tara-wallet
-```
+## Backup compatibility
 
-Wait for the update to finish and close older TARA tabs. If you used the browser-storage preview, open TARA once at the original address in the original browser profile. TARA transfers those wallets to your Umbrel and removes the browser copy after confirming the transfer. The same wallets then appear on other devices and over Tor. Opening an empty profile on a phone first still allows the original profile to migrate.
+The encrypted file format is versioned independently of the app. Existing wallets and their protection are validated before replacement. Missing optional preferences receive defaults. When available data providers change, TARA retains supported selections and leaves newly introduced external sources disabled. A backup without source settings keeps the installation’s source settings. If all backed-up blockchain providers have been retired, the replacement is the local node.
 
-If two older browser profiles contain different wallets, TARA preserves both sets. The second profile can export its wallets as an encrypted backup before switching to the shared wallet collection.
+For later format changes, keep the old reader or provide a migration before increasing the format version. Test earlier encrypted files against the new release, including a failed restore that preserves the destination.
 
 ## Dashboard widgets
 

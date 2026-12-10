@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -54,6 +55,58 @@ class SourceFixture extends Offline {
 }
 
 void main() {
+  for (final version in ['0.1.74', '1.0.0']) {
+    test('restores a fixed encrypted backup exported by $version', () async {
+      final store = SharedFixture();
+      final controller = await start(store, transport: SourceFixture());
+      addTearDown(controller.dispose);
+      final archive = await File('test/fixtures/umbrel-$version.tara')
+          .readAsBytes();
+      await controller.importBackup(archive, 'fixture password');
+      expect(
+        controller.document!.records.single.label,
+        'Release compatibility wallet',
+      );
+      expect(controller.preferences.gapLimit, 21);
+      expect(controller.preferences.currency, 'CAD');
+    });
+  }
+
+  test('absent optional features and additional metadata preserve wallets and the target source policy', () async {
+    final store = SharedFixture();
+    final controller = await start(store, transport: SourceFixture());
+    addTearDown(controller.dispose);
+    final document = WalletDocument.empty().toJson();
+    document['preferences'] = {'currency': 'CAD', 'obsoleteTheme': 'midnight'};
+    document['accounts'] = [
+      AccountRecord(
+        id: 'a' * 32,
+        privacy: AccountPrivacy.open,
+        label: 'Test',
+        account: account(),
+      ).toJson(),
+    ];
+    final bytes = encodeVaultJson({
+      'format': 'TARA-UMBREL-BACKUP',
+      'version': 1,
+      'password': false,
+      'data': document,
+      'retiredFeature': {'enabled': true},
+    });
+    final box = VaultCipher.create('fixture password', bytes, 'backup');
+    addTearDown(box.dispose);
+    await controller.importBackup(
+      encodeVaultJson(box.seal(bytes)),
+      'fixture password',
+    );
+    expect(controller.document!.records.single.account!.keys, hasLength(1));
+    expect(controller.preferences.currency, 'CAD');
+    expect(controller.preferences.unit, 'BTC');
+    expect(
+      decodeVaultJson(store.bytes!).containsKey('restoreSources'),
+      isFalse,
+    );
+  });
   test('a full backup also restores the absence of an app password', () async {
     final source = SharedFixture();
     final from = await start(source, transport: SourceFixture());

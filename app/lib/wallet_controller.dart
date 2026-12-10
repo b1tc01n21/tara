@@ -2395,8 +2395,10 @@ class WalletController extends ChangeNotifier {
     if (full &&
         (contents['version'] != 1 ||
             contents['password'] is! bool ||
-            contents['amountsHidden'] is! bool ||
-            contents['sources'] is! Map<String, dynamic>)) {
+            (contents.containsKey('amountsHidden') &&
+                contents['amountsHidden'] is! bool) ||
+            (contents.containsKey('sources') &&
+                contents['sources'] is! Map<String, dynamic>))) {
       throw const VaultException('invalid_file');
     }
     final protected = full && contents['password'] == true;
@@ -2405,22 +2407,10 @@ class WalletController extends ChangeNotifier {
     final next = protected
         ? null
         : WalletDocument.fromJson(data, portable: true);
-    final sources = full && store is SharedDeviceVault
+    final sources =
+        full && store is SharedDeviceVault && contents.containsKey('sources')
         ? object(contents['sources'])
         : null;
-    final priority = sources == null ? null : object(sources['priority']);
-    if (sources != null &&
-        (sources['backfill'] is! bool ||
-            ['chain', 'price', 'history'].any(
-              (kind) =>
-                  priority![kind] is! List ||
-                  (priority[kind] as List).any(
-                    (row) =>
-                        row is! Map<String, dynamic> || row['enabled'] is! bool,
-                  ),
-            ))) {
-      throw const VaultException('invalid_file');
-    }
     final revision = sources == null
         ? null
         : (await _sourceSettings())['revision'];
@@ -2437,7 +2427,9 @@ class WalletController extends ChangeNotifier {
         'version': 1,
         'password': protected || destinationBox != null,
         'walletUnlockGuard': _walletGuard.toJson(),
-        'amountsHidden': full ? contents['amountsHidden'] : amountsHidden,
+        'amountsHidden': full
+            ? (contents['amountsHidden'] ?? amountsHidden)
+            : amountsHidden,
         'data': protected
             ? data
             : destinationBox == null
@@ -2466,12 +2458,8 @@ class WalletController extends ChangeNotifier {
       if (sources != null) {
         _sourceGeneration++;
         marketSources = null;
-        _currentRates = (priority!['price'] as List).any(
-          (row) => row['enabled'] == true,
-        );
-        _priceHistory =
-            sources['backfill'] == true ||
-            (priority['history'] as List).any((row) => row['enabled'] == true);
+        _currentRates = false;
+        _priceHistory = false;
         umbrelConfigured = true;
       }
       if (protected) {
@@ -2523,6 +2511,21 @@ class WalletController extends ChangeNotifier {
       quoteError = null;
       _notify();
     });
+    if (sources != null) {
+      final generation = _sourceGeneration;
+      try {
+        final applied = await _sourceSettings();
+        if (_disposed || generation != _sourceGeneration) return;
+        final priority = object(applied['priority']);
+        bool enabled(String group) =>
+            (priority[group] as List).any((row) => row['enabled'] == true);
+        _currentRates = enabled('price');
+        _priceHistory = applied['backfill'] == true || enabled('history');
+        _notify();
+      } catch (_) {
+        // Restore is already committed. Normal source discovery retries later.
+      }
+    }
     if (!suspended) unawaited(refreshAutomatically());
   }
 
