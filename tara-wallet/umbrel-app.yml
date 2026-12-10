@@ -45,10 +45,10 @@ environment:
     services: [web]
     note: "For custom, enter the base URL of a mempool-compatible price API, such as https://prices.example/api. It supplies both current and historical prices."
 gallery:
-  - https://raw.githubusercontent.com/b1tc01n21/tara/3dbb4a3f67350c7c5a15b0fcf9360a159436ca46/deploy/umbrel/gallery/overview.svg
-  - https://raw.githubusercontent.com/b1tc01n21/tara/3dbb4a3f67350c7c5a15b0fcf9360a159436ca46/deploy/umbrel/gallery/history.svg
-  - https://raw.githubusercontent.com/b1tc01n21/tara/3dbb4a3f67350c7c5a15b0fcf9360a159436ca46/deploy/umbrel/gallery/sources.svg
-  - https://raw.githubusercontent.com/b1tc01n21/tara/3dbb4a3f67350c7c5a15b0fcf9360a159436ca46/deploy/umbrel/gallery/settings.svg
+  - https://raw.githubusercontent.com/b1tc01n21/tara/45d416e1c578f6f4b5f88de992a3f0d85a766095/deploy/umbrel/gallery/overview.svg
+  - https://raw.githubusercontent.com/b1tc01n21/tara/45d416e1c578f6f4b5f88de992a3f0d85a766095/deploy/umbrel/gallery/history.svg
+  - https://raw.githubusercontent.com/b1tc01n21/tara/45d416e1c578f6f4b5f88de992a3f0d85a766095/deploy/umbrel/gallery/sources.svg
+  - https://raw.githubusercontent.com/b1tc01n21/tara/45d416e1c578f6f4b5f88de992a3f0d85a766095/deploy/umbrel/gallery/settings.svg
 path: ""
 
 widgets:
