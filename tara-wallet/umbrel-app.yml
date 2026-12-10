@@ -2,11 +2,11 @@ manifestVersion: 1
 id: tara-wallet
 name: TARA
 category: bitcoin
-version: "1.0.2"
+version: "1.0.3"
 releaseNotes: >-
-  Older backups keep working when optional preferences or data sources change.
-  New external sources stay disabled. The version shown in TARA now comes from
-  the same release manifest as the Umbrel store package.
+  Updated the TARA icon used by the Umbrel iPhone app in the app grid, header
+  and loading screen. The store now supplies the original TARA artwork as an
+  SVG over HTTPS, including for iPhone clients that only support SVG icons.
 tagline: Track Bitcoin wallets on your Umbrel
 description: >-
   Track multiple Bitcoin wallets on your own Umbrel. See their balances, transactions
@@ -18,7 +18,7 @@ description: >-
   blockchain data and Bitcoin prices, and back up your wallets and settings in an
   encrypted file. Two dashboard widgets show the combined balance of unlocked wallets
   or the time of the latest transaction. TARA is free and uses no tracking.
-icon: https://raw.githubusercontent.com/b1tc01n21/tara/main/deploy/umbrel/icon.png
+icon: https://raw.githubusercontent.com/b1tc01n21/tara/27e808c855c7253d4718a75737ce9ef95ef54470/deploy/umbrel/icon.svg
 developer: b1tc01n21
 submitter: b1tc01n21
 submission: https://github.com/getumbrel/umbrel-apps/issues/6537

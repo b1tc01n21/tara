@@ -82,6 +82,6 @@ An unlocked protected wallet has a **Change password** action under wallet manag
 
 The package includes the TARA icons, Bitcoin and Lightning artwork, and both donation QR codes. The splash screen and donation page load their images from your Umbrel.
 
-For the home-screen tile, the community store manifest points to the PNG in the public TARA repository. The native Umbrel app fetches this file over HTTPS and expects an image response. [Umbrel’s iOS icon loader](https://github.com/getumbrel/umbrel/blob/49652079d1312afec587e706bbaff319e9635851/clients/apple/ios/Sources/Main/AppIcon.swift#L80-L118)
+The native Umbrel iPhone app uses the installed manifest’s `icon` URL for the tile, header and loading screen. TARA links directly to the packaged SVG at a pinned GitHub revision. The URL must return `image/svg+xml` over HTTPS without redirects to support older clients as well. When the icon changes, update the revision so the iPhone loads the new artwork. [Umbrel’s SVG-only loader](https://github.com/getumbrel/umbrel/blob/35152f5948cf/clients/apple/ios/Sources/Main/AppIcon.swift#L77-L99)
 
 For platform-specific setup instructions, see [local app testing](https://github.com/getumbrel/umbrel-apps/blob/master/.agents/skills/umbrel-test-app/SKILL.md), [local HTTPS](https://umbrel.com/support/basics/accessing-your-umbrel-over-https) and [Tor access](https://umbrel.com/support/basics/remote-access).

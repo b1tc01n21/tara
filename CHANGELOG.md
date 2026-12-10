@@ -1,5 +1,9 @@
 # TARA for Umbrel
 
+## 1.0.3 · 2026-12-10
+
+- The Umbrel iPhone app now receives a direct HTTPS link to the TARA SVG for its app grid, header and loading screen. The new address works with SVG-only clients and gives cached installations a fresh icon URL.
+
 ## 1.0.2 · 2026-12-10
 
 - The Umbrel manifest now supplies the version shown in TARA and in the built web package. A catalog update helper detects and moves aside an old local test listing that can hide the published update.
