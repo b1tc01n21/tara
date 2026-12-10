@@ -66,6 +66,16 @@ bash scripts/build_web.sh
 
 The build produces `dist/tara-wallet/` and `dist/tara-wallet-umbrel.tar.gz`. The top-level `tara-wallet/` directory is the installable Umbrel community store package. Backend tests use Node.js 24. [Local installation and update guide](deploy/umbrel/README.md)
 
+### Container image for Umbrel packaging
+
+The Dockerfile packages the release's compiled web app and backend for both amd64 and arm64. From a public checkout containing the installable `tara-wallet/` package, build a local image for the host architecture with:
+
+```sh
+docker build -f deploy/umbrel/Dockerfile -t tara-wallet:local tara-wallet/
+```
+
+The container runs as UID 1000. The web service listens on port 8080 and the two dashboard widgets on port 8081. Mount persistent directories at `/app/settings` and `/app/vault`. The [community store Compose file](tara-wallet/docker-compose.yml) shows Umbrel's proxy and data-source settings. When packaging the image, the web and backend files are already inside it.
+
 ## Author and license
 
 © b1tc01n21. The official app is free to use on your own Umbrel. Its source is available for inspection, and the official Umbrel App Store has permission to distribute it. You can read TARA’s terms and third-party licenses in **Settings → Licenses**. [Terms of use](LICENSE)

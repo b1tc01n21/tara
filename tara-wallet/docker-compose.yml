@@ -6,7 +6,7 @@ services:
       APP_PORT: 8080
       PROXY_AUTH_WHITELIST: "/tara-wallet-icon.png"
   web:
-    image: node:24-alpine@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c
+    image: node:24.23.0-alpine3.24@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c
     user: "1000:1000"
     init: true
     restart: on-failure
