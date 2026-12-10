@@ -2,7 +2,7 @@
 
 ## 1.0.3 · 2026-12-10
 
-- The Umbrel iPhone app now receives a direct HTTPS link to the TARA SVG for its app grid, header and loading screen. The new address works with SVG-only clients and gives cached installations a fresh icon URL.
+- The Umbrel app catalog now links directly to the original TARA icon over HTTPS. The new URL lets clients refresh their cached artwork.
 
 ## 1.0.2 · 2026-12-10
 

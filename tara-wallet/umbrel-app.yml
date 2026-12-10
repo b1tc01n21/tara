@@ -4,9 +4,8 @@ name: TARA
 category: bitcoin
 version: "1.0.3"
 releaseNotes: >-
-  Updated the TARA icon used by the Umbrel iPhone app in the app grid, header
-  and loading screen. The store now supplies the original TARA artwork as an
-  SVG over HTTPS, including for iPhone clients that only support SVG icons.
+  Updated the TARA icon in the Umbrel app catalog. The new HTTPS link points
+  directly to the original SVG.
 tagline: Track Bitcoin wallets on your Umbrel
 description: >-
   Track multiple Bitcoin wallets on your own Umbrel. See their balances, transactions
