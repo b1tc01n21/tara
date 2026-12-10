@@ -2,10 +2,10 @@ manifestVersion: 1
 id: tara-wallet
 name: TARA
 category: bitcoin
-version: "1.0.3"
+version: "1.0.4"
 releaseNotes: >-
-  Updated the TARA icon in the Umbrel app catalog. The new HTTPS link points
-  directly to the original SVG.
+  The total balance card keeps its latest transaction visible and stays the
+  same height when you hide or show amounts.
 tagline: Track Bitcoin wallets on your Umbrel
 description: >-
   Track multiple Bitcoin wallets on your own Umbrel. See their balances, transactions

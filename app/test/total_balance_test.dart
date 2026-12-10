@@ -106,13 +106,24 @@ void main() {
         ),
       ),
     );
-    await render(false);
-    expect(
-      find.text('Last transaction 21 minutes ago · Pending'),
-      findsOneWidget,
-    );
-    await render(true);
-    expect(find.textContaining('Last transaction'), findsNothing);
+    final card = find.byKey(const ValueKey('total-balance-card'));
+    final activity = find.text('Last transaction 21 minutes ago · Pending');
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    for (final width in [320.0, 960.0]) {
+      await tester.binding.setSurfaceSize(Size(width, 700));
+      await render(false);
+      expect(activity, findsOneWidget);
+      final visibleHeight = tester.getSize(card).height;
+
+      await render(true);
+      expect(activity, findsOneWidget);
+      expect(find.textContaining(hiddenAmount), findsWidgets);
+      expect(tester.getSize(card).height, visibleHeight);
+
+      await render(false);
+      expect(activity, findsOneWidget);
+      expect(tester.getSize(card).height, visibleHeight);
+    }
     c.lockAccount(c.visibleRecords.last.id);
     await render(false);
     expect(find.textContaining('Last transaction'), findsNothing);

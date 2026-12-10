@@ -1,5 +1,9 @@
 # TARA for Umbrel
 
+## 1.0.4 · 2026-12-10
+
+- Hiding amounts keeps the latest transaction visible in the total balance card. The card stays the same height when switching between hidden and visible amounts.
+
 ## 1.0.3 · 2026-12-10
 
 - The Umbrel app catalog now links directly to the original TARA icon over HTTPS. The new URL lets clients refresh their cached artwork.

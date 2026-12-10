@@ -311,7 +311,7 @@ class TotalBalanceCard extends StatelessWidget {
     final balance = WalletController.balanceOf(wallets);
     final total = balance?.confirmed;
     final pending = balance?.pending;
-    final showLatest = wallets.length > 1 && !AmountVisibility.of(c);
+    final showLatest = wallets.length > 1;
     final latest = showLatest ? latestWalletActivity(wallets) : null;
     return Card(
       key: const ValueKey('total-balance-card'),
